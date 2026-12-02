@@ -35,7 +35,7 @@ def comprobar_id(self, empleado):
         else:
              return False
     except:
-         system("cls")
+         system("cls")  
          print("Error en el select de la comprobacion de ID")
          system("pause")
          return False
@@ -76,10 +76,7 @@ def ingresar_empleado(self, empleado):
                 print("El departamento no existe")
                 self.desconectar()
                 return False
-            sql = """
-                    insert into empleados 
-                    (id_emp, rut_emp, nom_emp, cor_emp. tel_emp, sal_emp, id_dep, id_est)
-                    values(%s, %s, %s, %s, %s, %s, %s, %s, %s)"""
+            sql = "insert into proyectos (id_pro, nom_pro, des_pro, fec_pro) values (%s, %s, %s, %s)"
             valores = (empleado.idEmpleado, empleado.get_rut(), empleado.nombre, empleado.get_correo, empleado.telefono, empleado.fechaContrato, int(empleado.get_salario()), empleado.idEstado)
             self.cursor.execute(sql, valores)
             self.conexion.commit()
@@ -105,9 +102,9 @@ def desasignar_empleado(self, empleado):
                     where id_emp%s
                     """, (empleado.idEmpleado,))
           self.cursor.execute("""
-                     update asignaciones 
-                     set id_est = 2 
-                     where id_emp%s and id_est = 1
+                    update asignaciones 
+                    set id_est = 2 
+                    where id_emp%s and id_est = 1
                     """, (empleado.idEmpleado,))
 
           self.conexion.commit()
@@ -116,17 +113,115 @@ def desasignar_empleado(self, empleado):
      except:
           system("cls")
           print("Error al desasignar empleado")
+          system("pause")
 
+#--------------------------------------------------------------
 
 def ingresar_proyecto(self, proyecto):
+     try:
+          self.conectar()
+          self.cursor.execute("""
+                    select id_pro
+                    from proyectos
+                    where id_pro=%s
+                    """, (proyecto.idProyecto,))
+
+          if self.cursor.fetchone() is not None:
+               print(f"El codigo {proyecto.idProyecto} ya existe!!!")
+               self.desconectar()
+               return False
+
+          sql = "select into proyectos (id_pro, nom_pro, des_pro, fec_pro) values (%s, %s, %s, %s)"
+          valores = (proyecto.idProyecto, proyecto.nombre, proyecto.descripcion, proyecto,fechaInicio)
+          self.cursor.execute(sql, valores)
+          self.conexion.commit()
+          self.desconectar
+          return False
+            
+     except:
+          system("cls")
+          print("Error en insert de proyecto!!!")
+          system("pause")
+          return False
+
+#-------------------------------------------------------------- 
 
 def asignar_empleado_proyecto(self, id_proy, id_emp):
+    try:
+         self.conectar()
+         self.cursor.exectute("""
+                    select id_emp
+                    from empleados
+                    where id_emp=%s and id_est=1 
+                    """,(id_emp))
+
+         if self.cursor.fetchone() is None:
+              print("El empleado no existe o esta inactivo")
+              self.desconectar
+              return False
+
+         self.cursor.execute("""
+                    select id_pro
+                    from proyectos
+                    where id_pro = %s
+                    """, (id_proy))
+         if self.cursor.fetchone() is None:
+              print("El proyecto no existe!!!")
+              self.desconectar()
+              return False
+         self.cursor.execute("""
+                    select id_asi
+                    from asiganaciones
+                    where id_emp = %s and id_pro = %s
+                    """, (id_emp, id_proy))
+         if self.cursor.fetchone() is not None:
+              print("El empleado ya esta asignado al proyecto")
+              self.desconectar()
+              return False
+         sql = "insert into asignaciones (id_emp, id_pro, id_est) values(%s, %s, 1)"
+         self.cursor.execute(sql, (id_emp, id_proy))
+         self.conexion.commit()
+         self.desconectar()
+         return False
+    except:
+         system("cls")
+         print("Error al asignar empleado a este proyecto!!!")
+         system("pause")
+         return False
+    
+
+#--------------------------------------------------------------
 
 def desasignar_empleado_proyecto(self, id_proy, id_emp):
+     try:
+          sql = "select asiganciones set id_est= 2 where id_emp = %s and id_pro = %s and id_est = %s"
+          self.conectar()
+          self.cursor.execute(sql, (id_emp, id_proy))
+          if self.cursor.rowcount == 0:
+               print("El empleado no esta asignado a este proyecto!!!")
+               self.desconectar()
+               return False
+          self.conexion.commit()
+          self.desconectar()
+          return False
+
+     except:
+          system("cls")
+          print("Error al desasignar empleado del pryecto!!!")
+          system("pause")
+          return False
+
+#--------------------------------------------------------------
 
 def listar_empleados(self):
 
+#--------------------------------------------------------------
+
 def listar_empleados_departamento(self, id_dep):
 
+#--------------------------------------------------------------
+
 def consultar_sueldo(self, filtro):
-     
+
+
+#--------------------------------------------------------------     

@@ -1,5 +1,3 @@
-
-
 class Persona():
     rutPersona = ""
     nombrePersona = ""
