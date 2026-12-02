@@ -178,7 +178,7 @@ def asignar_empleado_proyecto(self, id_proy, id_emp):
               print("El empleado ya esta asignado al proyecto")
               self.desconectar()
               return False
-         sql = "insert into asignaciones (id_emp, id_pro, id_est) values(%s, %s, 1)"
+         sql = """insert into asignaciones (id_emp, id_pro, id_est) values(%s, %s, 1)"""
          self.cursor.execute(sql, (id_emp, id_proy))
          self.conexion.commit()
          self.desconectar()
@@ -194,7 +194,10 @@ def asignar_empleado_proyecto(self, id_proy, id_emp):
 
 def desasignar_empleado_proyecto(self, id_proy, id_emp):
      try:
-          sql = "select asiganciones set id_est= 2 where id_emp = %s and id_pro = %s and id_est = %s"
+          sql = """select asiganciones 
+          set id_est= 2 
+          where id_emp = %s and id_pro = %s and id_est = %s
+          """
           self.conectar()
           self.cursor.execute(sql, (id_emp, id_proy))
           if self.cursor.rowcount == 0:
@@ -211,17 +214,141 @@ def desasignar_empleado_proyecto(self, id_proy, id_emp):
           system("pause")
           return False
 
+#--------------------------------------------------------------
+
+def listar_empleados(self):
+     try:
+          sql = """
+          select e._id_emp, e.rut_emp, e.nom_emp, e.cor_emp, e.tel_emp, e.fec_emp, e.sal_emp, d.nom_dep, e.id_est, es._nom_est, e.id_dep
+          from empleados e
+          inner join departamentos d on e.id_dep = d.id_dep
+          inner join estados es on e.id_est = es.id_est
+          where e.id_est = 1 
+          """
+          self.conectar()
+          self.cursor.execute(sql)
+          rs = self.cursor.fetchall()
+          self.deconectar()
+          return  rs
+     except:
+          system("cls")
+          print("Error en el select de la lisata empleado")
+          system("pause")
+          return []
+#--------------------------------------------------------------
+
+def listar_empleados_departamento(self, id_depto):
+     try:
+          sql = """"
+          select id_emp, nom_emp, rut_emp, sal_emp 
+          from empleados
+          where id_dep =%s and id_est = 1
+          """
+          self.conectar()
+          self.cursor.execute(sql, (id_depto))
+          rs = self.cursor.fetchall()
+          self.desconectar()
+          return rs
+     except:
+          system("cls")
+          print("Error al listar empleados del departamento")
+          system("pause")
+          return []
 # #--------------------------------------------------------------
 
-# def listar_empleados(self):
+def listar_gerente(self):
+     try:
+          sql = """"
+          select id_ger, rut_ger, nom_ger, cor_ger, tel_ger, bon_ger, are_ger
+          from gerentes
+          """
+          self.conectar()
+          self.cursor.execute(sql)
+          rs = self.cursor.fetchall()
+          self.desconectar()
+          return rs
+     except:
+          system("cls")
+          print("Error al listar gerente")
+          system("pause")
+          return []
+     
+# ----------------------------------------------------------------
 
-# #--------------------------------------------------------------
+def listar_departamentos(self):
+     try:
+          sql = """"
+          select d.id_pro, d.nom_dep, g.nom_ger, g.are_ger
+          from departamentos d
+          inner join gerentes g on d.id_gger = g.id_ger
+          """
+          self.conectar()
+          self.cursor.execute(sql)
+          rs = self.cursor.fetchall()
+          self.desconectar()
+          return rs
+     except:
+          system("cls")
+          print("Error al listar departamentos")
+          system("pause")
+          return []
 
-# def listar_empleados_departamento(self, id_dep):
+# ----------------------------------------------------------------
 
-# #--------------------------------------------------------------
+def listar_proyectos(self):
+     try:
+          sql = """"
+          select d.id_dep, d.nom_dep, g.nom_ger, g.are_ger 
+          from departamentos d
+          inner join gerentes g on d.id_ger = g.id_ger
+          """
+          self.conectar()
+          self.cursor.execute(sql)
+          rs = self.cursor.fetchall()
+          self.desconectar()
+          return rs
+     except:
+          system("cls")
+          print("Error al listar proyectos")
+          system("pause")
+          return []
 
-# def consultar_sueldo(self, filtro):
+# ----------------------------------------------------------------
+
+def listar_estados(self):
+     try:
+          sql = """"
+          select id_est, nom_est 
+          from estados e
+          """
+          self.conectar()
+          self.cursor.execute(sql)
+          rs = self.cursor.fetchall()
+          self.desconectar()
+          return rs
+     except:
+          system("cls")
+          print("Erro al listar estados")
+          system("pause")
+          return []
+
+def consultar_sueldo(self, id_empleado):
+     try:
+          sql = """
+          select sal_emp
+          from empleados 
+          where id_emp = %s
+          """
+          self.conectar()
+          self.cursor.execute(sql, (id_empleado))
+          rs = self.cursor.fetchone()
+          self.desconectar()
+          return rs
+     except:
+          system("cls")
+          print("Error al consultar sueldo")
+          system("pause")
+          return None
 
 
-# #--------------------------------------------------------------     
+
