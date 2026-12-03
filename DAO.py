@@ -71,21 +71,26 @@ def ingresar_empleado(self, empleado):
                 return False
             
             self.conectar()
-            self.cursor.execute("select id_dep from departamentos where id_dep=%s", (empleado.idDepartamento,))
+            self.cursor.execute("select id_dep from departamentos where id_de = %s", (empleado.idDepartamento,))
             if self.cursor.fetchone() is None:
                 print("El departamento no existe")
                 self.desconectar()
                 return False
-            sql = "insert into proyectos (id_pro, nom_pro, des_pro, fec_pro) values (%s, %s, %s, %s)"
+            sql = """
+               insert into empelados 
+               (id_emp, rut_emp, nom_emp, cor_emp, tel_emp, fec_emp, sal_emp, id_dep, id_est) 
+               values (%s, %s, %s, %s, %s, %s, %s, %s
+               """
             valores = (empleado.idEmpleado, empleado.get_rut(), empleado.nombre, empleado.get_correo, empleado.telefono, empleado.fechaContrato, int(empleado.get_salario()), empleado.idEstado)
             self.cursor.execute(sql, valores)
             self.conexion.commit()
             self.deconectar()
             return False
         except:
-            system("Ccls")
+            system("cls")
             print("Error en insert de empleado")
             system("pause")
+            return False
 
 
 #--------------------------------------------------------------
@@ -153,7 +158,7 @@ def asignar_empleado_proyecto(self, id_proy, id_emp):
                     select id_emp
                     from empleados
                     where id_emp=%s and id_est=1 
-                    """,(id_emp))
+                    """, (id_emp))
 
          if self.cursor.fetchone() is None:
               print("El empleado no existe o esta inactivo")
@@ -242,7 +247,7 @@ def listar_empleados_departamento(self, id_depto):
           sql = """"
           select id_emp, nom_emp, rut_emp, sal_emp 
           from empleados
-          where id_dep =%s and id_est = 1
+          where id_dep = %s and id_est = 1
           """
           self.conectar()
           self.cursor.execute(sql, (id_depto))
@@ -254,6 +259,7 @@ def listar_empleados_departamento(self, id_depto):
           print("Error al listar empleados del departamento")
           system("pause")
           return []
+     
 # #--------------------------------------------------------------
 
 def listar_gerente(self):
@@ -332,6 +338,8 @@ def listar_estados(self):
           system("pause")
           return []
 
+#--------------------------------------------------------------
+
 def consultar_sueldo(self, id_empleado):
      try:
           sql = """
@@ -349,6 +357,8 @@ def consultar_sueldo(self, id_empleado):
           print("Error al consultar sueldo")
           system("pause")
           return None
+
+#--------------------------------------------------------------
 
 
 
