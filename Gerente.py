@@ -11,7 +11,7 @@ class Gerente(Persona):
         super().__init__(rut, nombre,correo, tel)
         self.idGerente = id_ger
         self.bonoGestion = bono
-        self.areaGiderada = area
+        self.areaLiderada = area
 
         pass
 

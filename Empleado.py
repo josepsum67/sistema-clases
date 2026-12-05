@@ -8,12 +8,11 @@ class Empleado(Persona):
     idDepartamento = 0
     idEstado = 1
 
-    def __init__(self, rut, nombre, correo, tel, id_emp, salario):
-        super().__init__(rut, nombre, correo, tel)
+    def __init__(self, rut, nombre, correo, telefono, id_emp, salario):
+        super().__init__(rut, nombre, correo, telefono)
         self.idEmpleado = id_emp
         self.fechaContrato = ""
         self.idDepartamento = 0
-        self.idEstado = 1
         self.salario = salario
 
         pass

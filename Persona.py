@@ -4,7 +4,11 @@ class Persona():
     correoPersona = ""
     telefonoPersona = ""
 
-    def __init__(self):
+    def __init__(self, rut, nombre, correo, telefono):
+        self.rutPersona = rut
+        self.nombrePersona = nombre
+        self.correoPersona = correo
+        self.telefonoPersona = telefono
         pass
 
     def getrutPersona(self):
