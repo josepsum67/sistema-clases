@@ -133,7 +133,7 @@ class funciones:
                     print("Error, debe ingresar un numero")
                     system("pause")
 
-            empleado = Empleado(rut, nombre, correo, telefono, id_empleado, salario)
+            empleado = Empleado(rut, nombre, correo, numero, id_emp, salario)
             empleado.fechaContrato = fecha
             empleado.idDepartamento = departamento
             empleado.idEstado = 1
